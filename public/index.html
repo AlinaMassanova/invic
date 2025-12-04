@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invictus - Premium Restaurant Network</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div id="intro-overlay">
+    <img src="gemini.svg" alt="Invictus Intro Logo" class="intro-logo">
+  </div>
+
+  <div id="main-content">
+    <div class="glass-header reveal">
+      <div class="logo-container">
+        <img src="gemini.svg" alt="Invictus Logo" class="logo-icon">
+        <h1 class="logo-text">INVICTUS</h1>
+      </div>
+      <div class="auth-container" id="authContainer">
+        <div class="auth-form" id="authForm">
+          <input type="text" id="usernameInput" placeholder="Логин" class="glass-input">
+          <input type="password" id="passwordInput" placeholder="Пароль" class="glass-input">
+          <button onclick="handleAuth()" class="glass-button">Войти</button>
+          <button onclick="switchToRegister()" class="glass-button-alt" style="margin-left: 5px;">Рег.</button>
+        </div>
+         <div class="auth-form" id="registerForm" style="display: none;">
+          <input type="text" id="regUsernameInput" placeholder="Новый Логин" class="glass-input">
+          <input type="email" id="regEmailInput" placeholder="Email" class="glass-input">
+          <input type="password" id="regPasswordInput" placeholder="Новый Пароль" class="glass-input">
+          <button onclick="handleRegister()" class="glass-button">Создать</button>
+          <button onclick="switchToLogin()" class="glass-button-alt" style="margin-left: 5px;">Назад</button>
+        </div>
+        <div class="user-info" id="userInfo" style="display: none;">
+          <div style="display: flex; flex-direction: column; align-items: flex-end;">
+             <span id="welcomeText" style="color: #ffd700; font-weight: bold; font-size: 1.1em;"></span>
+             <span id="discountText" style="color: rgba(255,255,255,0.8); font-size: 0.9em;"></span>
+          </div>
+          <button onclick="logout()" class="glass-button-small logout-btn">Выйти</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-section reveal active">
+      <div class="hero-content">
+        <img src="gemini.svg" alt="Invictus Logo Big" class="hero-big-logo">
+        <h2 class="hero-title">INVICTUS</h2>
+        <p class="hero-subtitle">Где вкус встречается с роскошью. Добро пожаловать в премиальную сеть ресторанов Кыргызстана.</p>
+      </div>
+    </div>
+
+    <div class="carousel-section reveal">
+      <h2 class="section-title">Наши Рестораны</h2>
+      
+      <div class="carousel-wrapper">
+        <button class="nav-btn prev-btn" onclick="moveCarousel(-1)">&#10094;</button>
+        
+        <div class="carousel-track" id="carouselTrack">
+          <div class="carousel-card">
+            <img src="https://i.ibb.co/RTZyvt2n/Gemini-Generated-Image-ndxqqqndxqqqndxq-3.png" alt="Bishkek Central" draggable="false">
+            <div class="card-content">
+              <h3>Bishkek Central</h3>
+              <p>Центр города</p>
+            </div>
+          </div>
+          <div class="carousel-card">
+            <img src="https://i.ibb.co/bj9C2CnR/Gemini-Generated-Image-ndxqqqndxqqqndxq-5.png" alt="Ala-Too" draggable="false">
+            <div class="card-content">
+              <h3>Invictus Ala-Too</h3>
+              <p>Панорамный вид</p>
+            </div>
+          </div>
+          <div class="carousel-card">
+            <img src="https://i.ibb.co/Kx5HSW5C/Gemini-Generated-Image-ndxqqqndxqqqndxq-4.png" alt="Dordoy Plaza" draggable="false">
+            <div class="card-content">
+              <h3>Dordoy Plaza</h3>
+              <p>Торговый центр</p>
+            </div>
+          </div>
+          <div class="carousel-card">
+            <img src="https://i.ibb.co/mC90NPBH/Gemini-Generated-Image-9s7rns9s7rns9s7r.png" alt="Osh" draggable="false">
+            <div class="card-content">
+              <h3>Invictus Osh</h3>
+              <p>Южная резиденция</p>
+            </div>
+          </div>
+          <div class="carousel-card">
+            <img src="https://i.ibb.co/d4pN7Sxf/Gemini-Generated-Image-ndxqqqndxqqqndxq-2.png" alt="Issyk-Kul" draggable="false">
+            <div class="card-content">
+              <h3>Issyk-Kul Breeze</h3>
+              <p>Берег озера</p>
+            </div>
+          </div>
+          <div class="carousel-card">
+            <img src="https://i.ibb.co/CprrrDVN/Gemini-Generated-Image-ndxqqqndxqqqndxq-6.png" alt="Jalal-Abad" draggable="false">
+            <div class="card-content">
+              <h3>Jalal-Abad Hall</h3>
+              <p>Уют и комфорт</p>
+            </div>
+          </div>
+          <div class="carousel-card">
+            <img src="https://i.ibb.co/PZZfJKDH/Gemini-Generated-Image-ndxqqqndxqqqndxq-1.png" alt="Karakol" draggable="false">
+            <div class="card-content">
+              <h3>Karakol Mountain</h3>
+              <p>Горнолыжный курорт</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="nav-btn next-btn" onclick="moveCarousel(1)">&#10095;</button>
+      </div>
+    </div>
+    <div class="dishes-section reveal">
+      <h2 class="section-title">Наши Шедевры</h2>
+      <div class="dishes-grid">
+        <div class="dish-card">
+          <img src="https://i.ibb.co/W4f19KQQ/Gemini-Generated-Image-5lpjv15lpjv15lpj.png" alt="Premium Steak">
+          <div class="dish-info">
+            <div class="dish-header">
+              <h3>Premium Aged Steak</h3>
+              <span class="dish-price">2500 с.</span>
+            </div>
+            <p>Мраморная говядина 45-дневной выдержки с трюфельным соусом.</p>
+          </div>
+        </div>
+        <div class="dish-card">
+          <img src="https://i.ibb.co/fzW5V5P5/Gemini-Generated-Image-vlnf09vlnf09vlnf.png" alt="Seafood Platter">
+          <div class="dish-info">
+             <div class="dish-header">
+              <h3>Ocean's Bounty Platter</h3>
+              <span class="dish-price">4200 с.</span>
+            </div>
+            <p>Ассорти из свежих устриц, камчатского краба, креветок и мидий.</p>
+          </div>
+        </div>
+        <div class="dish-card">
+          <img src="https://i.ibb.co/SX92rCR6/Gemini-Generated-Image-j5hwkyj5hwkyj5hw.png" alt="Signature Dessert">
+          <div class="dish-info">
+             <div class="dish-header">
+              <h3>The Golden Sphere</h3>
+              <span class="dish-price">1200 с.</span>
+            </div>
+            <p>Шоколадная сфера с сусальным золотом, ванильным мороженым и горячим соусом.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bonus-section reveal">
+      <div class="bonus-content-wrapper">
+        <div class="bonus-text">
+           <h2 style="margin-bottom: 15px; font-size: 2.5em;">Ваш шанс на привилегию</h2>
+           <p style="margin-bottom: 25px; opacity: 0.9; font-size: 1.2em; max-width: 600px; margin-left: auto; margin-right: auto;">
+             Сыграйте в нашу эксклюзивную игру "Chef Catcher" и выиграйте персональную скидку до 25% на следующее посещение.
+           </p>
+        </div>
+        <button onclick="goToGame()" class="bonus-button">
+          <span class="bonus-icon">✨</span>
+          <span>Получить Скидку</span>
+        </button>
+      </div>
+    </div>
+
+    <footer class="footer reveal">
+      <div class="footer-content">
+        <div class="footer-column brand-column">
+           <div class="logo-container footer-logo">
+            <img src="gemini.svg" alt="Invictus Logo" class="logo-icon-small">
+            <h4 class="logo-text-small">INVICTUS</h4>
+          </div>
+          <p>Больше, чем ресторан.<br>Это стиль жизни.</p>
+        </div>
+        <div class="footer-column">
+          <h4>Рестораны</h4>
+          <a href="#">Бишкек</a>
+          <a href="#">Ош</a>
+          <a href="#">Иссык-Куль</a>
+        </div>
+         <div class="footer-column">
+          <h4>Контакты</h4>
+          <p>info@invictus.kg</p>
+          <p>+996 312 000 000</p>
+        </div>
+        <div class="footer-column">
+          <h4>Мы в соцсетях</h4>
+          <div class="social-links">
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+          </div>
+        </div>
+      </div>
+       <div class="footer-bottom">
+          <p>© 2025 Invictus Restaurant Group. Все права защищены.</p>
+       </div>
+    </footer>
+  </div> <script src="script.js"></script>
+</body>
+</html>
